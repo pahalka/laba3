@@ -31,23 +31,17 @@ public class Main {
 
         Cell target = city.getCell(new Position(1, 1));
         for (Child ch : new Child[]{child1, child2}) {
-            city.getCell(ch.getPosition()).removeVisitor(ch);
-            ch.goTo(target.getPosition());
-            target.addVisitor(ch);
+            city.move(ch, target.getPosition());
         }
         System.out.println("Малыши пришли к столикам: " + target);
 
 
-        city.getCell(master2.getPosition()).removeVisitor(master2);
-        master2.goTo(target.getPosition());
-        target.addVisitor(master2);
+        city.move(master2, target.getPosition());
         System.out.println("До лекции: " + child1 + "; " + child2);
         master2.giveLecture(new Child[]{child1, child2});
         System.out.println("После лекции: " + child1 + "; " + child2);
 
-        city.getCell(master1.getPosition()).removeVisitor(master1);
-        master1.goTo(target.getPosition());
-        target.addVisitor(master1);
+        city.move(master1, target.getPosition());
         try {
             table1.addPlayer(master1);
             table1.addPlayer(child1);
@@ -72,8 +66,10 @@ public class Main {
             System.out.println(e.getMessage());
         }
 
-        f1.bloom();
-        f2.bloom();
+        for (Flower f : target.getFlowers()) {
+            f.bloom();
+            System.out.println(f);
+        }
         for (Inhabitant h : target.getVisitors()) {
             h.doActivity();
             System.out.println(h);

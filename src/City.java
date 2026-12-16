@@ -28,6 +28,13 @@ public class City {
         }
         throw new InvalidCoordinateException(p.x(), p.y());
     }
+    public void move(Inhabitant who, Position where) throws InvalidCoordinateException {
+        Cell from = getCell(who.getPosition());
+        Cell to = getCell(where);
+        from.removeVisitor(who);
+        who.goTo(where);
+        to.addVisitor(who);
+    }
 
     @Override
     public boolean equals(Object o) {

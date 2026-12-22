@@ -2,6 +2,8 @@ import enums.PieceColor;
 import enums.PieceType;
 import exceptions.ChessRuleException;
 import exceptions.InvalidCoordinateException;
+import interfaces.ChessPlayer;
+import interfaces.Lecturer;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -61,16 +63,16 @@ public class ModelTest {
 
     @Test void playGameReturnsOneOfPlayers() throws Exception {
         ChessTable t = new ChessTable(new Position(1, 1));
-        Inhabitant e = expert(), c = child();
+        ChessPlayer e = expert(), c = child();
         t.addPlayer(e);
         t.addPlayer(c);
-        Inhabitant w = t.playGame();
+        ChessPlayer w = t.playGame();
         assertTrue(w == e || w == c);
     }
 
     @Test void strongerPlayerWinsMoreOften() throws Exception {
         ChessTable t = new ChessTable(new Position(1, 1));
-        Inhabitant e = expert(), c = child();
+        ChessPlayer e = expert(), c = child();
         t.addPlayer(e);
         t.addPlayer(c);
         int wins = 0;
@@ -92,9 +94,9 @@ public class ModelTest {
 
     @Test void doActivityIsPolymorphic() {
         for (Inhabitant p : new Inhabitant[]{expert(), child()}) {
-            int before = p.getSkillLevel();
+            int before = ((ChessPlayer) p).getSkillLevel();
             p.doActivity();
-            assertTrue(p.getSkillLevel() > before);
+            assertTrue(((ChessPlayer) p).getSkillLevel() > before);
         }
     }
 

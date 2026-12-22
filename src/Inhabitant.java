@@ -4,26 +4,18 @@ public abstract class Inhabitant {
     private String name;
     private Position position;
     private boolean isMale;
-    private int skillLevel;
 
-    public Inhabitant(String name, Position pos, boolean isMale, int skill){
+    public Inhabitant(String name, Position pos, boolean isMale) {
         this.name = name;
-        position = pos;
+        this.position = pos;
         this.isMale = isMale;
-        skillLevel = skill >= 1 && skill <= 100 ? skill: 25;
     }
 
-    public String getName(){ return name;}
-    public Position getPosition(){return position;}
-    public boolean isMale(){return isMale;}
-    public int getSkillLevel() {return skillLevel;}
+    public String getName() { return name; }
+    public Position getPosition() { return position; }
+    public boolean isMale() { return isMale; }
 
-    public void goTo(Position pos){
-        position = pos;
-    }
-    public void increaseSkill(int i){
-        skillLevel = skillLevel + i <= 100?skillLevel + i: 100;
-    }
+    public void goTo(Position pos) { position = pos; }
 
     public abstract void doActivity();
 
@@ -32,16 +24,14 @@ public abstract class Inhabitant {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Inhabitant other = (Inhabitant) o;
-        return Objects.equals(name, other.name) && Objects.equals(isMale, other.isMale);
+        return isMale == other.isMale && Objects.equals(name, other.name);
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(name, isMale);
-    }
+    public int hashCode() { return Objects.hash(name, isMale); }
 
     @Override
     public String toString() {
-        return (isMale ? "Мужчина " : "Женщина ") + name + " на " + position + ", уровень игры: " + skillLevel;
+        return (isMale ? "Мужчина " : "Женщина ") + name + " на " + position;
     }
 }

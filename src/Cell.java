@@ -53,12 +53,16 @@ public class Cell {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Cell other = (Cell) o;
-        return Objects.equals(position, other.position);
+        return Arrays.equals(buildings, other.buildings)
+                && Arrays.equals(flowers, other.flowers)
+                && Objects.equals(position, other.position)
+                && Objects.equals(tables, other.tables)
+                && Objects.equals(visitors, other.visitors);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(position, buildings, flowers);
+        return Objects.hash(Arrays.hashCode(buildings), tables, position, visitors, Arrays.hashCode(flowers));
     }
 
     @Override

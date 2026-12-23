@@ -1,5 +1,8 @@
 import interfaces.ChessPlayer;
 import interfaces.Lecturer;
+
+import java.util.Arrays;
+import java.util.Objects;
 import java.util.Random;
 
 public final class ChessExpert extends Inhabitant implements ChessPlayer, Lecturer {
@@ -24,5 +27,17 @@ public final class ChessExpert extends Inhabitant implements ChessPlayer, Lectur
     public String toString() {
         return super.toString() + ", уровень игры: " + skillLevel
                 + ", одежда: " + (isMale() ? "клетчатый костюм" : "платьице с фигурками");
+    }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ChessExpert other = (ChessExpert) o;
+        return super.equals(other) && Objects.equals(skillLevel, other.skillLevel);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), skillLevel);
     }
 }

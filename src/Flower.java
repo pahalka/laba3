@@ -31,12 +31,14 @@ public class Flower {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Flower other = (Flower) o;
-        return Objects.equals(species, other.species) && Objects.equals(position, other.position);
+        return isBlooming == other.isBlooming
+                && Objects.equals(species, other.species)
+                && Objects.equals(position, other.position);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(species, position);
+        return Objects.hash(species, isBlooming, position);
     }
 
     @Override

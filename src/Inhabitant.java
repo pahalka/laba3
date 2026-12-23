@@ -24,11 +24,11 @@ public abstract class Inhabitant {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Inhabitant other = (Inhabitant) o;
-        return isMale == other.isMale && Objects.equals(name, other.name);
+        return isMale == other.isMale && Objects.equals(name, other.name) && Objects.equals(position, other.position) ;
     }
 
     @Override
-    public int hashCode() { return Objects.hash(name, isMale); }
+    public int hashCode() { return Objects.hash(name, isMale, position); }
 
     @Override
     public String toString() {

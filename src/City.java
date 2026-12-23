@@ -40,8 +40,7 @@ public class City {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        City other = (City) o;
-        return Arrays.equals(cells, other.cells);
+        return Arrays.equals(cells, ((City) o).cells);
     }
 
     @Override

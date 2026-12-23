@@ -28,10 +28,14 @@ public class ModelTest {
         assertTrue(f.isBlooming());
     }
 
-    @Test void bloomDoesNotBreakEquals() {
+    @Test
+    void bloomAffectsEquals() {
         Flower a = new Flower("ромашка", false, new Position(0, 0));
         Flower b = new Flower("ромашка", false, new Position(0, 0));
+        assertEquals(a, b);
         a.bloom();
+        assertNotEquals(a, b);
+        b.bloom();
         assertEquals(a, b);
     }
 

@@ -50,10 +50,16 @@ public class ChessTable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         ChessTable other = (ChessTable) o;
-        return Objects.equals(position, other.position);
+        return gamesPlayed == other.gamesPlayed
+                && Objects.equals(position, other.position)
+                && Objects.equals(firstPlayer, other.firstPlayer)
+                && Objects.equals(secondPlayer, other.secondPlayer);
     }
 
-    @Override public int hashCode() { return Objects.hash(position); }
+    @Override
+    public int hashCode() {
+        return Objects.hash(position, firstPlayer, secondPlayer, gamesPlayed);
+    }
 
     @Override public String toString() { return "Стол на позиции " + position; }
 }

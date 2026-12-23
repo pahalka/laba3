@@ -56,12 +56,15 @@ public class Building {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Building other = (Building) o;
-        return pieceType == other.pieceType && pieceColor == other.pieceColor && Objects.equals(position, other.position);
+        return pieceType == other.pieceType
+                && pieceColor == other.pieceColor
+                && Objects.equals(position, other.position)
+                && Objects.equals(residents, other.residents);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(position, pieceType, pieceColor);
+        return Objects.hash(position, pieceType, pieceColor, residents);
     }
 
     @Override
